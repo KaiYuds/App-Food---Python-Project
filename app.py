@@ -47,7 +47,7 @@ def exibir_subtitulo(subtitulo):
       print(f'--- {subtitulo} ---\n')
       print(linha)
 
-def cadastrar_restaurante():
+def cadastrar_restaurante(): ## Permitir ao usuário cadastrar um restaurante, solicitando o nome e a categoria do restaurante, e armazenar essas informações em uma lista ou dicionário.
       exibir_subtitulo('Cadastro de Restaurante')
       nome_restaurante = input('Digite o nome do restaurante: ')
       if nome_restaurante != "":
@@ -60,7 +60,7 @@ def cadastrar_restaurante():
             voltar_ao_menu()
       voltar_ao_menu()
 
-def listar_restaurantes():
+def listar_restaurantes(): ## Listar os restaurantes cadastrados, mostrando o nome, categoria e status (ativado/desativado)
       exibir_subtitulo('Lista de Restaurantes Cadastrados')
       print(f"{'Nome do restaurante'} | {'Categoria'} | {'Status'}")
       if restaurantes:
@@ -71,7 +71,7 @@ def listar_restaurantes():
             print('Nenhum restaurante cadastrado.')
       voltar_ao_menu()
 
-def alterar_status_restaurante():
+def alterar_status_restaurante(): ## Permitir ao usuário ativar ou desativar um restaurante, alterando seu status de ativo para inativo ou vice-versa.
       exibir_subtitulo('Ativar Restaurante')
       if restaurantes:
             for restaurante in restaurantes:
@@ -88,7 +88,7 @@ def alterar_status_restaurante():
       voltar_ao_menu()
 
 
-def escolher_opção():
+def escolher_opção(): ## Permitir ao usuário escolher uma opção do menu e executar a ação correspondente, como cadastrar um restaurante, listar os restaurantes ou alterar o status de um restaurante.
       try:
             opcao_escolhida = int(input('Escolha uma opção: '))
             print(f'Opção escolhida: {opcao_escolhida}')
