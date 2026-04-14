@@ -57,10 +57,7 @@ def listar_restaurantes():
       exibir_subtitulo('Lista de Restaurantes Cadastrados')
       if restaurantes:
             for restaurante in restaurantes:
-                 nome_restaurante = restaurante['nome']
-                 categoria = restaurante['categoria']
-                 ativo = restaurante['ativo']
-                 print(f'- {nome_restaurante} ({categoria}) - {"Ativo" if ativo else "Inativo"}')
+                 print(f'- {restaurante["nome"]} ({restaurante["categoria"]}) - {"Ativado" if restaurante["ativo"] else "Desativado"}')
 
       else:
             print('Nenhum restaurante cadastrado.')
@@ -70,15 +67,12 @@ def alterar_status_restaurante():
       exibir_subtitulo('Ativar Restaurante')
       if restaurantes:
             for restaurante in restaurantes:
-                 nome_restaurante = restaurante['nome']
-                 categoria = restaurante['categoria']
-                 ativo = restaurante['ativo']
-                 print(f'- {nome_restaurante} ({categoria}) - {"Ativo" if ativo else "Inativo"}')
+                 print(f'- {restaurante["nome"]} ({restaurante["categoria"]}) - {"Ativado" if restaurante["ativo"] else "Desativado"}')
       nome_restaurante = input('\nDigite o nome do restaurante que deseja ativar: ')
       for restaurante in restaurantes:
             if restaurante['nome'].lower() == nome_restaurante.lower():
-                  restaurante['ativo'] = True
-                  print(f'Restaurante "{restaurante["nome"]}" ativado com sucesso!')
+                  restaurante['ativo'] = not restaurante['ativo']
+                  print(f'Restaurante "{restaurante["nome"]}" { "ativado" if restaurante["ativo"] else "desativado" } com sucesso!')
                   break
       else:
             print(f'Restaurante "{nome_restaurante}" não encontrado.')
