@@ -26,7 +26,7 @@ def exibir_menu():
       print('Bem-vindo ao Sabor Express!')
       print('1. Cadastrar Restaurante'
             '\n2. Listar Restaurantes'
-            '\n3. Ativar Restaurante'
+            '\n3. Alterar estado do Restaurante'
             '\n4. Sair')
 
 def finalizar_app():
@@ -42,19 +42,27 @@ def opcao_invalida():
       
 def exibir_subtitulo(subtitulo):
       os.system('cls')
+      linha = '*' * (len(subtitulo) + 8)
+      print(linha)
       print(f'--- {subtitulo} ---\n')
-            
+      print(linha)
+
 def cadastrar_restaurante():
       exibir_subtitulo('Cadastro de Restaurante')
       nome_restaurante = input('Digite o nome do restaurante: ')
-      categoria = input(f'Digite a categoria do restaurante {nome_restaurante}: ')
-      print(f'Restaurante "{nome_restaurante}" cadastrado com sucesso!')
-      dados_do_restaurante = {'nome': nome_restaurante, 'categoria': categoria, 'ativo': False}
-      restaurantes.append(dados_do_restaurante)
+      if nome_restaurante != "":
+            categoria = input(f'Digite a categoria do restaurante {nome_restaurante}: ')
+            print(f'Restaurante "{nome_restaurante}" cadastrado com sucesso!')
+            dados_do_restaurante = {'nome': nome_restaurante, 'categoria': categoria, 'ativo': False}
+            restaurantes.append(dados_do_restaurante)
+      else:
+            print('Opção inválida. Por favor, cadastre um nome válido.\n')
+            voltar_ao_menu()
       voltar_ao_menu()
 
 def listar_restaurantes():
       exibir_subtitulo('Lista de Restaurantes Cadastrados')
+      print(f"{'Nome do restaurante'} | {'Categoria'} | {'Status'}")
       if restaurantes:
             for restaurante in restaurantes:
                  print(f'- {restaurante["nome"]} ({restaurante["categoria"]}) - {"Ativado" if restaurante["ativo"] else "Desativado"}')
@@ -68,6 +76,7 @@ def alterar_status_restaurante():
       if restaurantes:
             for restaurante in restaurantes:
                  print(f'- {restaurante["nome"]} ({restaurante["categoria"]}) - {"Ativado" if restaurante["ativo"] else "Desativado"}')
+                 
       nome_restaurante = input('\nDigite o nome do restaurante que deseja ativar: ')
       for restaurante in restaurantes:
             if restaurante['nome'].lower() == nome_restaurante.lower():
